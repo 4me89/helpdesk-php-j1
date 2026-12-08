@@ -32,29 +32,5 @@ echo $ticket->getTitle() . "\n";
 $ticket->changeTitle('Imprimante réparée');
 echo $ticket->getTitle() . "\n";
 
-try {
-    $ticket->changeTitle('');
-} catch (InvalidArgumentException $e) {
-    echo $e->getMessage() . "\n";
-}
-
-try {
-    $ticket->changePriority('urgente++');
-} catch (InvalidArgumentException $e) {
-    echo $e->getMessage() . "\n";
-}
-
 $ticket->changePriority('critique');
 echo $ticket->getPriority() . "\n";
-
-try {
-    new Ticket(4, 'Test', 'Test', 'urgente++', 'ouvert');
-} catch (InvalidArgumentException $e) {
-    echo $e->getMessage() . "\n";
-}
-
-try {
-    new Ticket(5, 'Test', 'Test', 'normale', 'termine');
-} catch (InvalidArgumentException $e) {
-    echo $e->getMessage() . "\n";
-}

@@ -17,12 +17,6 @@ $ticket1->changePriority('critique');
 $ticket2->changeTitle('Wi-Fi instable');
 $ticket3->close();
 
-try {
-    $ticket2->changePriority('urgente++');
-} catch (InvalidArgumentException $e) {
-    echo $e->getMessage() . "\n\n";
-}
-
 $ticket1->display();
 echo "\n";
 $ticket2->display();

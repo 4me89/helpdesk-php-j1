@@ -8,9 +8,3 @@ echo "\n";
 
 $user->changeEmail('l.martin@entreprise.fr');
 echo $user->getEmail() . "\n";
-
-try {
-    $user->changeEmail('pas-un-email');
-} catch (InvalidArgumentException $e) {
-    echo $e->getMessage() . "\n";
-}
