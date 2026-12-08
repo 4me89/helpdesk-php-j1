@@ -58,10 +58,3 @@ try {
 } catch (InvalidArgumentException $e) {
     echo $e->getMessage() . "\n";
 }
-
-// PHP refuse l'acces a une propriete privee
-try {
-    $ticket->priority = 'priorite_inconnue';
-} catch (Error $e) {
-    echo $e->getMessage() . "\n";
-}
