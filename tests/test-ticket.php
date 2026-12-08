@@ -7,6 +7,11 @@ $ticket1 = new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écr
 $ticket2 = new Ticket(2, 'Impossible d\'accéder à la messagerie', 'Erreur de mot de passe sur Outlook', 'critique', 'ouvert');
 
 echo $ticket1->getTitle() . "\n";
+echo $ticket2->getTitle() . "\n";
+
+// Modifier un ticket ne change pas l'autre
+$ticket1->changeTitle('Ordinateur bloqué au démarrage');
+echo $ticket1->getTitle() . "\n";
 echo $ticket2->getTitle() . "\n\n";
 
 // Activite 3 : scenario imprimante
@@ -42,5 +47,21 @@ try {
 $ticket->changePriority('critique');
 echo $ticket->getPriority() . "\n";
 
-// PHP refuse l'acces : erreur fatale
-$ticket->priority = 'priorite_inconnue';
+try {
+    new Ticket(4, 'Test', 'Test', 'urgente++', 'ouvert');
+} catch (InvalidArgumentException $e) {
+    echo $e->getMessage() . "\n";
+}
+
+try {
+    new Ticket(5, 'Test', 'Test', 'normale', 'termine');
+} catch (InvalidArgumentException $e) {
+    echo $e->getMessage() . "\n";
+}
+
+// PHP refuse l'acces a une propriete privee
+try {
+    $ticket->priority = 'priorite_inconnue';
+} catch (Error $e) {
+    echo $e->getMessage() . "\n";
+}
