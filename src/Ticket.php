@@ -15,10 +15,20 @@ class Ticket
         string $priority,
         string $status
     ) {
+        $allowedStatuses = [
+            'ouvert',
+            'en_cours',
+            'ferme'
+        ];
+
+        if (!in_array($status, $allowedStatuses, true)) {
+            throw new InvalidArgumentException('Etat invalide.');
+        }
+
         $this->id = $id;
-        $this->title = $title;
         $this->description = $description;
-        $this->priority = $priority;
+        $this->changeTitle($title);
+        $this->changePriority($priority);
         $this->status = $status;
     }
 
