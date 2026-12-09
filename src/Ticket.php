@@ -2,6 +2,7 @@
 
 class Ticket
 {
+    private Utilisateur $creator;
     private int $id;
     private string $title;
     private string $description;
@@ -13,7 +14,8 @@ class Ticket
         string $title,
         string $description,
         string $priority,
-        string $status
+        string $status,
+        Utilisateur $creator
     ) {
         $allowedStatuses = [
             'ouvert',
@@ -28,6 +30,7 @@ class Ticket
         $this->id = $id;
         $this->description = $description;
         $this->changeTitle($title);
+        $this->creator = $creator;
         $this->changePriority($priority);
         $this->status = $status;
     }
@@ -47,11 +50,15 @@ class Ticket
         return $this->priority;
     }
 
-    public function getStatus(): string
+        public function getStatus(): string
     {
         return $this->status;
     }
 
+    public function getCreator(): Utilisateur
+    {
+        return $this->creator;
+    }
     public function display(): void
     {
         echo "Ticket " . $this->id . "\n";
