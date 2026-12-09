@@ -1,11 +1,11 @@
 <?php
 
-class Utilisateur
+abstract class Utilisateur
 {
-    private int $id;
-    private string $lastName;
-    private string $firstName;
-    private string $email;
+    protected int $id;
+    protected string $lastName;
+    protected string $firstName;
+    protected string $email;
 
     public function __construct(int $id, string $lastName, string $firstName, string $email)
     {
@@ -34,6 +34,19 @@ class Utilisateur
     {
         return $this->email;
     }
+
+    public function getName(): string
+    {
+        return $this->firstName . ' ' . $this->lastName;
+    }
+
+    public function getDisplayName(): string
+    {
+        return $this->getName() . ' (' . $this->getRole() . ')';
+    }
+
+    abstract public function getRole(): string;
+
 
     public function display(): void
     {

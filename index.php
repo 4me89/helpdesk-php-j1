@@ -1,9 +1,9 @@
 <?php
 
 require_once __DIR__ . '/src/Ticket.php';
-require_once __DIR__. '/src/Utilisateur.php';
+require_once __DIR__ . '/src/Client.php';
 
-$user = new Utilisateur(1,'Martin', 'Lucas','lucas.martin@entreprise.fr');
+$user = new Client(1,'Martin', 'Lucas','lucas.martin@entreprise.fr');
 
 $ticket1 = new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir', 'haute', 'ouvert',$user);
 $ticket2 = new Ticket(2, 'Problème de connexion Wi-Fi', 'Le Wi-Fi se coupe souvent', 'normale', 'ouvert',$user);
