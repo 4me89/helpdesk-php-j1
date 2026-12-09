@@ -4,6 +4,7 @@ class Ticket
 {
     private Utilisateur $creator;
     private ?Utilisateur $technician = null;
+    private array $comments = [];
     private int $id;
     private string $title;
     private string $description;
@@ -75,6 +76,15 @@ class Ticket
     unassign(): void
     {
         $this->technician = null;
+    }
+    public function addComment(Comment $comment):void
+    {
+        $this->comments[] = $comment;
+    }
+
+    public function getComments(): array
+    {
+        return $this -> comments;
     }
     public function display(): void
     {
