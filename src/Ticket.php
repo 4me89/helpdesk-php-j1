@@ -3,6 +3,7 @@
 class Ticket
 {
     private Utilisateur $creator;
+    private ?Utilisateur $technician = null;
     private int $id;
     private string $title;
     private string $description;
@@ -58,6 +59,22 @@ class Ticket
     public function getCreator(): Utilisateur
     {
         return $this->creator;
+    }
+    public function
+    assignTo(Utilisateur$technician):void
+    {
+        $this->technician = $technician;
+    }
+    public function 
+    getAssignedTechnician(): ?Utilisateur
+    {
+        return $this->technician;
+    }
+
+    public function
+    unassign(): void
+    {
+        $this->technician = null;
     }
     public function display(): void
     {
