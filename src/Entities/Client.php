@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/Utilisateur.php';
+namespace App\Entities;
 
 class Client extends Utilisateur
 {

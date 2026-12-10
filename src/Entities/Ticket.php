@@ -1,6 +1,9 @@
 <?php
 
-require_once __DIR__ . '/Contract/NotifiableInterface.php';
+namespace App\Entities;
+
+use App\Contract\NotifiableInterface;
+use InvalidArgumentException;
 
 class Ticket implements NotifiableInterface
 {
@@ -68,7 +71,7 @@ class Ticket implements NotifiableInterface
     {
         $this->technician = $technician;
     }
-    public function 
+    public function
     getAssignedTechnician(): ?Utilisateur
     {
         return $this->technician;
