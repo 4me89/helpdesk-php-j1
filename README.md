@@ -1,14 +1,13 @@
-# Helpdesk PHP - Jour 3
+# Helpdesk PHP - Jour 4
 
-Projet de gestion de tickets informatiques fait en PHP orienté objet.
-Le but c'est de pouvoir créer des tickets quand un collaborateur a un problème (PC qui démarre pas, imprimante, messagerie...), changer leur priorité et les fermer.
+Projet de gestion de tickets informatiques fait en PHP oriente objet, maintenant connecte a une base de donnees MySQL.
 
-## Prérequis
+## Prerequis
 
-- PHP 8.4 (j'ai utilisé PHP 8.4.28)
+- PHP 8.4
 - Composer
-- un terminal
-- pas besoin de base de données
+- MySQL / MariaDB
+- un navigateur
 
 ## Installation
 
@@ -16,96 +15,117 @@ Le but c'est de pouvoir créer des tickets quand un collaborateur a un problème
 composer dump-autoload
 ```
 
+Creer la base de donnees :
+
+```
+mysql -u root < database/schema.sql
+```
+
+Copier le fichier d'environnement et adapter :
+
+```
+cp .env.example .env
+```
+
+Lancer le seed :
+
+```
+php database/seed.php
+```
+
 ## Lancer le projet
 
 ```
-php public/index.php
+php -S localhost:8000 -t public
 ```
+
+Puis ouvrir http://localhost:8000 dans le navigateur.
+
+## Comptes de test
+
+| Email | Mot de passe | Role |
+|---|---|---|
+| lucas.martin@entreprise.fr | Password123! | user |
+| sophie.durand@entreprise.fr | Password123! | user |
+| pierre.lefevre@entreprise.fr | Password123! | technician |
+| admin@entreprise.fr | Admin123! | admin |
 
 ## Architecture
 
 ```
+config/
+├── bootstrap.php
+├── database.php
+└── tickets.php
+database/
+├── schema.sql
+└── seed.php
+public/
+├── index.php
+├── login.php
+├── logout.php
+├── create.php
+├── ticket.php
+├── status.php
+└── delete.php
 src/
-├── Contract/
-│   └── NotifiableInterface.php
 ├── Controllers/
+│   ├── AuthController.php
 │   └── TicketController.php
+├── Database/
+│   └── Database.php
 ├── Entities/
+│   ├── Administrator.php
 │   ├── Client.php
 │   ├── Comment.php
 │   ├── Technician.php
 │   ├── Ticket.php
 │   └── Utilisateur.php
 ├── Exceptions/
+│   ├── AccessDeniedException.php
 │   └── TicketNotFoundException.php
 ├── Repositories/
-│   ├── InMemoryTicketRepository.php
-│   └── TicketRepositoryInterface.php
+│   ├── TicketRepository.php
+│   ├── TicketRepositoryInterface.php
+│   └── UserRepository.php
 └── Services/
+    ├── AuthService.php
     └── TicketService.php
+templates/
+├── auth/
+│   └── login.php
+├── tickets/
+│   ├── create.php
+│   ├── list.php
+│   └── show.php
+├── error.php
+├── footer.php
+└── header.php
 ```
 
-Le projet suit une architecture en couches :
+## Ce qui a ete ajoute au jour 4
 
-- **Entities** : les classes métier (Ticket, Utilisateur, Client, Technician, Comment)
-- **Repositories** : l'accès aux données, avec une interface et une implémentation en mémoire (tableau)
-- **Services** : la logique métier (création, fermeture, suppression de tickets)
-- **Controllers** : le point d'entrée qui coordonne les appels entre l'utilisateur et le service
-- **Exceptions** : les exceptions métier (TicketNotFoundException)
-- **Contract** : les interfaces (NotifiableInterface)
+- connexion MySQL avec PDO (singleton, prepared statements)
+- schema SQL avec tables users et tickets, FK et index
+- fichier .env pour la configuration de la base
+- TicketRepository et UserRepository en PDO
+- AuthService pour l'authentification (password_verify)
+- AuthController pour le login/logout
+- TicketController reecrit pour le web (HTTP au lieu de CLI)
+- templates Bootstrap 5 (login, liste, creation, detail)
+- protection CSRF sur tous les formulaires
+- protection XSS avec htmlspecialchars
+- controle d'acces (un user voit que ses tickets, un technicien/admin voit tout)
+- seul un admin peut supprimer un ticket
+- sessions securisees (httponly, samesite, regenerate_id)
+- les anciens tests ont ete adaptes aux nouvelles valeurs anglaises
+- 4 nouveaux tests : connexion BDD, CRUD, service, authentification
 
-L'injection de dépendances est utilisée : le service reçoit le repository par le constructeur, et le contrôleur reçoit le service.
+## Tests
 
-## Fonctionnalités
-
-- créer un ticket (id, titre, description, priorité, état)
-- afficher un ticket avec display()
-- modifier le titre avec changeTitle()
-- changer la priorité avec changePriority()
-- fermer un ticket avec close()
-- lire les infos avec getId(), getTitle(), getPriority(), getStatus()
-- les propriétés sont en private donc on peut pas les modifier directement
-- la priorité doit être basse, normale, haute ou critique sinon ça met une exception
-- l'état doit être ouvert, en_cours ou ferme
-- un titre vide est refusé
-- une classe Utilisateur avec nom, prénom, email et changement d'email
-
-Ajouté au jour 2 :
-
-- un ticket connaît son créateur (un Utilisateur)
-- on peut assigner un technicien avec assignTo() et l'enlever avec unassign()
-- on peut ajouter des commentaires avec addComment() (classe Comment)
-- Utilisateur est devenue une classe abstraite, on peut plus faire new Utilisateur
-- deux classes enfants : Client et Technician (avec une spécialité)
-- getRole() est abstraite, chaque enfant la définit (Client / Technicien)
-- une interface NotifiableInterface avec getNotificationMessage(), implémentée par Ticket et Comment
-
-Ajouté au jour 3 :
-
-- architecture en couches (Entities, Repositories, Services, Controllers, Exceptions)
-- namespaces PSR-4 avec autoloading Composer
-- TicketRepositoryInterface pour abstraire l'accès aux données
-- InMemoryTicketRepository (stockage en tableau, pas de base de données)
-- TicketService avec les règles métier
-- TicketController pour coordonner les interactions
-- TicketNotFoundException pour les tickets introuvables
-- injection de dépendances (le service reçoit le repository, le contrôleur reçoit le service)
-
-## Choix de conception
-
-- j'ai gardé le nom Utilisateur au lieu de User parce que tout le projet l'utilisait déjà depuis le jour 1
-- les propriétés de Utilisateur sont en protected pour que Client et Technician puissent les utiliser
-- Technician appelle parent::__construct() pour pas réécrire le constructeur
-- l'interface est rangée dans src/Contract
-- le repository utilise un tableau associatif avec l'id comme clé pour pouvoir retrouver un ticket rapidement
-- le service vérifie qu'un ticket existe avant de le fermer ou le supprimer
-
-## Difficultés rencontrées
-
-- les chemins dans les require_once, au début je me trompais de dossier
-- comprendre pourquoi un test s'arrête quand il y a une exception
-- la différence entre public et private
-- utiliser Git et GitHub (branches, push)
-- quand j'ai ajouté le créateur dans le constructeur de Ticket, tous mes anciens tests ont cassé et il a fallu les modifier
-- quand Utilisateur est devenue abstraite il a fallu remplacer tous les new Utilisateur par Client ou Technician
-- la migration vers les namespaces et l'autoloading a nécessité de modifier tous les fichiers
+```
+php tests/database.php
+php tests/ticket-crud.php
+php tests/ticket-service.php
+php tests/authentication.php
+```
