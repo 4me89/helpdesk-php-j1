@@ -5,10 +5,10 @@
 <div class="card mb-3">
     <div class="card-body">
         <h5 class="card-title">
-            <?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($ticket['title']) ?>
         </h5>
         <p class="card-text">
-            <?= nl2br(htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8')) ?>
+            <?= nl2br(htmlspecialchars($ticket['description'])) ?>
         </p>
         <p>
             <strong>Statut :</strong>
@@ -20,7 +20,7 @@
         </p>
         <p>
             <strong>Cree le :</strong>
-            <?= htmlspecialchars($ticket['created_at'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($ticket['created_at']) ?>
         </p>
     </div>
 </div>

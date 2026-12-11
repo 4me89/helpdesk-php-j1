@@ -23,10 +23,10 @@
         <?php foreach ($tickets as $t): ?>
         <tr>
             <td><?= (int) $t['id'] ?></td>
-            <td><?= htmlspecialchars($t['title'], ENT_QUOTES, 'UTF-8') ?></td>
-            <td><?= htmlspecialchars($t['status'], ENT_QUOTES, 'UTF-8') ?></td>
-            <td><?= htmlspecialchars($t['priority'], ENT_QUOTES, 'UTF-8') ?></td>
-            <td><?= htmlspecialchars($t['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars($t['title']) ?></td>
+            <td><?= htmlspecialchars($t['status']) ?></td>
+            <td><?= htmlspecialchars($t['priority']) ?></td>
+            <td><?= htmlspecialchars($t['created_at']) ?></td>
             <td>
                 <a href="ticket.php?id=<?= (int) $t['id'] ?>"
                    class="btn btn-sm btn-outline-primary">Voir</a>
