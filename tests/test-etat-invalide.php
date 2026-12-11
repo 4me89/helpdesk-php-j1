@@ -1,9 +1,8 @@
 <?php
 
-require_once __DIR__ . '/../src/Client.php';
-require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
-$user = new Client(1, 'Dupont', 'Lucas', 'DupontLucas@entreprise.fr');
+use App\Entities\Ticket;
 
-// Exception attendue : etat inconnu
-$ticket = new Ticket(1, 'Problème imprimante', 'L\'imprimante n\'imprime plus', 'normale', 'termine', $user);
+// Exception attendue : statut inconnu
+$ticket = new Ticket(1, 'Probleme imprimante', 'L\'imprimante n\'imprime plus', 'normal', 'termine', 1);

@@ -1,39 +1,29 @@
 <?php
 
-require_once __DIR__ . '/../src/Ticket.php';
-require_once __DIR__ . '/../src/Client.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
+use App\Entities\Ticket;
 
-$user = new Client(1, 'Dupont', 'Lucas', 'DupontLucas@entreprise.fr');
-// Activite 2 : deux tickets
-$ticket1 = new Ticket(1, 'Ordinateur ne démarre plus', 'Le PC reste sur un écran noir', 'haute', 'ouvert',$user);
-$ticket2 = new Ticket(2, 'Impossible d\'accéder à la messagerie', 'Erreur de mot de passe sur Outlook', 'critique', 'ouvert',$user);
+$ticket1 = new Ticket(1, 'Ordinateur ne demarre plus', 'Le PC reste sur un ecran noir', 'high', 'open', 1);
+$ticket2 = new Ticket(2, 'Impossible d\'acceder a la messagerie', 'Erreur de mot de passe sur Outlook', 'urgent', 'open', 1);
 
 echo $ticket1->getTitle() . "\n";
 echo $ticket2->getTitle() . "\n";
 
-// Modifier un ticket ne change pas l'autre
-$ticket1->changeTitle('Ordinateur bloqué au démarrage');
+$ticket1->changeTitle('Ordinateur bloque au demarrage');
 echo $ticket1->getTitle() . "\n";
 echo $ticket2->getTitle() . "\n\n";
 
-// Activite 3 : scenario imprimante
-$ticket = new Ticket(3, 'Problème imprimante', 'L\'imprimante n\'imprime plus', 'normale', 'ouvert', $user);
-$ticket->display();
+$ticket = new Ticket(3, 'Probleme imprimante', 'L\'imprimante n\'imprime plus', 'normal', 'open', 1);
+echo "Ticket " . $ticket->getId() . "\n";
+echo "Titre : " . $ticket->getTitle() . "\n";
+echo "Priorite : " . $ticket->getPriority() . "\n";
+echo "Statut : " . $ticket->getStatus() . "\n";
 
 $ticket->changeTitle('Imprimante hors service');
-$ticket->changePriority('haute');
+$ticket->changePriority('high');
 $ticket->close();
 
-echo "\n";
-$ticket->display();
-echo "\n";
-
-// Activite 4 : controles
-echo $ticket->getTitle() . "\n";
-
-$ticket->changeTitle('Imprimante réparée');
-echo $ticket->getTitle() . "\n";
-
-$ticket->changePriority('critique');
-echo $ticket->getPriority() . "\n";
+echo "\nTitre : " . $ticket->getTitle() . "\n";
+echo "Priorite : " . $ticket->getPriority() . "\n";
+echo "Statut : " . $ticket->getStatus() . "\n";

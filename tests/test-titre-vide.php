@@ -1,11 +1,10 @@
 <?php
 
-require_once __DIR__ . '/../src/Client.php';
-require_once __DIR__ . '/../src/Ticket.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
-$user = new Client(1, 'Dupont', 'Lucas', 'DupontLucas@entreprise.fr');
+use App\Entities\Ticket;
 
-$ticket = new Ticket(1, 'Problème imprimante', 'L\'imprimante n\'imprime plus', 'normale', 'ouvert', $user);
+$ticket = new Ticket(1, 'Probleme imprimante', 'L\'imprimante n\'imprime plus', 'normal', 'open', 1);
 
 // Exception attendue : titre vide
 $ticket->changeTitle('');

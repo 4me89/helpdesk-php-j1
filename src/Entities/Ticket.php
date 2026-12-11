@@ -2,102 +2,68 @@
 
 namespace App\Entities;
 
-use App\Contract\NotifiableInterface;
 use InvalidArgumentException;
 
-class Ticket implements NotifiableInterface
+class Ticket
 {
-    private Utilisateur $creator;
-    private ?Utilisateur $technician = null;
-    private array $comments = [];
-    private int $id;
+    private ?int $id;
     private string $title;
     private string $description;
     private string $priority;
     private string $status;
+    private int $userId;
+
+    private const ALLOWED_STATUSES = ['open', 'in_progress', 'waiting', 'closed'];
+    private const ALLOWED_PRIORITIES = ['low', 'normal', 'high', 'urgent'];
 
     public function __construct(
-        int $id,
+        ?int $id,
         string $title,
         string $description,
         string $priority,
         string $status,
-        Utilisateur $creator
+        int $userId
     ) {
-        $allowedStatuses = [
-            'ouvert',
-            'en_cours',
-            'ferme'
-        ];
+        if (trim($title) === '') {
+            throw new InvalidArgumentException('Titre vide.');
+        }
 
-        if (!in_array($status, $allowedStatuses, true)) {
-            throw new InvalidArgumentException('Etat invalide.');
+        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+            throw new InvalidArgumentException('Statut invalide.');
+        }
+
+        if (!in_array($priority, self::ALLOWED_PRIORITIES, true)) {
+            throw new InvalidArgumentException('Priorite invalide.');
         }
 
         $this->id = $id;
+        $this->title = $title;
         $this->description = $description;
-        $this->changeTitle($title);
-        $this->creator = $creator;
-        $this->changePriority($priority);
+        $this->priority = $priority;
         $this->status = $status;
+        $this->userId = $userId;
     }
 
-    public function getId(): int
-    {
-        return $this->id;
-    }
+    public function getId(): ?int { return $this->id; }
 
-    public function getTitle(): string
-    {
-        return $this->title;
-    }
+    public function setId(int $id): void { $this->id = $id; }
 
-    public function getPriority(): string
-    {
-        return $this->priority;
-    }
+    public function getTitle(): string { return $this->title; }
 
-        public function getStatus(): string
-    {
-        return $this->status;
-    }
+    public function getDescription(): string { return $this->description; }
 
-    public function getCreator(): Utilisateur
-    {
-        return $this->creator;
-    }
-    public function
-    assignTo(Utilisateur$technician):void
-    {
-        $this->technician = $technician;
-    }
-    public function
-    getAssignedTechnician(): ?Utilisateur
-    {
-        return $this->technician;
-    }
+    public function getPriority(): string { return $this->priority; }
 
-    public function
-    unassign(): void
-    {
-        $this->technician = null;
-    }
-    public function addComment(Comment $comment):void
-    {
-        $this->comments[] = $comment;
-    }
+    public function getStatus(): string { return $this->status; }
 
-    public function getComments(): array
+    public function getUserId(): int { return $this->userId; }
+
+    public function setStatus(string $status): void
     {
-        return $this -> comments;
-    }
-    public function display(): void
-    {
-        echo "Ticket " . $this->id . "\n";
-        echo "Titre : " . $this->title . "\n";
-        echo "Description : " . $this->description . "\n";
-        echo "Priorite : " . $this->priority . "\n";
-        echo "Etat : " . $this->status . "\n";
+        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+            throw new InvalidArgumentException('Statut invalide.');
+        }
+        $this->status = $status;
     }
 
     public function changeTitle(string $newTitle): void
@@ -105,33 +71,19 @@ class Ticket implements NotifiableInterface
         if (trim($newTitle) === '') {
             throw new InvalidArgumentException('Titre vide.');
         }
-
         $this->title = $newTitle;
     }
 
     public function changePriority(string $priority): void
     {
-        $allowedPriorities = [
-            'basse',
-            'normale',
-            'haute',
-            'critique'
-        ];
-
-        if (!in_array($priority, $allowedPriorities, true)) {
+        if (!in_array($priority, self::ALLOWED_PRIORITIES, true)) {
             throw new InvalidArgumentException('Priorite invalide.');
         }
-
         $this->priority = $priority;
     }
 
     public function close(): void
     {
-        $this->status = 'ferme';
-    }
-
-    public function getNotificationMessage(): string
-    {
-        return 'Le ticket #' . $this->id . ' "' . $this->title . '" est actuellement ' . $this->status . '.';
+        $this->status = 'closed';
     }
 }
