@@ -1,4 +1,19 @@
-<?php include __DIR__ . '/../header.php'; ?>
+<?php
+include __DIR__ . '/../header.php';
+
+$statusBadge = [
+    'open'        => 'primary',
+    'in_progress' => 'warning',
+    'waiting'     => 'secondary',
+    'closed'      => 'success',
+];
+$priorityBadge = [
+    'low'    => 'secondary',
+    'normal' => 'info',
+    'high'   => 'warning',
+    'urgent' => 'danger',
+];
+?>
 
 <h2>Ticket #<?= (int) $ticket['id'] ?></h2>
 
@@ -17,11 +32,15 @@
         </p>
         <p>
             <strong>Statut :</strong>
-            <?= htmlspecialchars($labels['statuses'][$ticket['status']] ?? $ticket['status'], ENT_QUOTES, 'UTF-8') ?>
+            <span class="badge text-bg-<?= $statusBadge[$ticket['status']] ?? 'secondary' ?>">
+                <?= htmlspecialchars($labels['statuses'][$ticket['status']] ?? $ticket['status'], ENT_QUOTES, 'UTF-8') ?>
+            </span>
         </p>
         <p>
             <strong>Priorite :</strong>
-            <?= htmlspecialchars($labels['priorities'][$ticket['priority']] ?? $ticket['priority'], ENT_QUOTES, 'UTF-8') ?>
+            <span class="badge text-bg-<?= $priorityBadge[$ticket['priority']] ?? 'secondary' ?>">
+                <?= htmlspecialchars($labels['priorities'][$ticket['priority']] ?? $ticket['priority'], ENT_QUOTES, 'UTF-8') ?>
+            </span>
         </p>
         <p>
             <strong>Cree le :</strong>

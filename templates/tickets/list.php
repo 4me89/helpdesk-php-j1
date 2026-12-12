@@ -1,4 +1,21 @@
-<?php include __DIR__ . '/../header.php'; ?>
+<?php
+include __DIR__ . '/../header.php';
+
+$labels = include __DIR__ . '/../../config/tickets.php';
+
+$statusBadge = [
+    'open'        => 'primary',
+    'in_progress' => 'warning',
+    'waiting'     => 'secondary',
+    'closed'      => 'success',
+];
+$priorityBadge = [
+    'low'    => 'secondary',
+    'normal' => 'info',
+    'high'   => 'warning',
+    'urgent' => 'danger',
+];
+?>
 
 <h2>Mes tickets</h2>
 
@@ -34,8 +51,16 @@
         <tr>
             <td><?= (int) $t['id'] ?></td>
             <td><?= htmlspecialchars($t['title'], ENT_QUOTES, 'UTF-8') ?></td>
-            <td><?= htmlspecialchars($t['status'], ENT_QUOTES, 'UTF-8') ?></td>
-            <td><?= htmlspecialchars($t['priority'], ENT_QUOTES, 'UTF-8') ?></td>
+            <td>
+                <span class="badge text-bg-<?= $statusBadge[$t['status']] ?? 'secondary' ?>">
+                    <?= htmlspecialchars($labels['statuses'][$t['status']] ?? $t['status'], ENT_QUOTES, 'UTF-8') ?>
+                </span>
+            </td>
+            <td>
+                <span class="badge text-bg-<?= $priorityBadge[$t['priority']] ?? 'secondary' ?>">
+                    <?= htmlspecialchars($labels['priorities'][$t['priority']] ?? $t['priority'], ENT_QUOTES, 'UTF-8') ?>
+                </span>
+            </td>
             <td><?= htmlspecialchars($t['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
             <td>
                 <a href="ticket.php?id=<?= (int) $t['id'] ?>"
