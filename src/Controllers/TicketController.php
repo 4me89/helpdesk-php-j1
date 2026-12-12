@@ -87,7 +87,9 @@ class TicketController
                 $_POST['status'] ?? '',
                 $_SESSION['user']
             );
+            $_SESSION['flash'] = 'Statut modifie.';
         } catch (InvalidArgumentException|AccessDeniedException $e) {
+            $_SESSION['flash_error'] = $e->getMessage();
         }
 
         header("Location: ticket.php?id=$id");
@@ -100,7 +102,9 @@ class TicketController
 
         try {
             $this->service->deleteTicket($id, $_SESSION['user']);
+            $_SESSION['flash'] = 'Ticket supprime.';
         } catch (InvalidArgumentException|AccessDeniedException $e) {
+            $_SESSION['flash_error'] = $e->getMessage();
         }
 
         header('Location: index.php');
