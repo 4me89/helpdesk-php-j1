@@ -4,15 +4,15 @@ include __DIR__ . '/../header.php';
 $labels = include __DIR__ . '/../../config/tickets.php';
 
 $statusBadge = [
-    'open'        => 'primary',
+    'open' => 'primary',
     'in_progress' => 'warning',
-    'waiting'     => 'secondary',
-    'closed'      => 'success',
+    'waiting' => 'secondary',
+    'closed' => 'success',
 ];
 $priorityBadge = [
-    'low'    => 'secondary',
+    'low' => 'secondary',
     'normal' => 'info',
-    'high'   => 'warning',
+    'high' => 'warning',
     'urgent' => 'danger',
 ];
 ?>
@@ -24,12 +24,12 @@ $priorityBadge = [
 <?php endif; ?>
 
 <?php if (!empty($_SESSION['flash'])): ?>
-    <div class="alert alert-success"><?= htmlspecialchars($_SESSION['flash'], ENT_QUOTES, 'UTF-8') ?></div>
+    <div class="alert alert-success"><?= htmlspecialchars($_SESSION['flash']) ?></div>
     <?php unset($_SESSION['flash']); ?>
 <?php endif; ?>
 
 <?php if (!empty($_SESSION['flash_error'])): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($_SESSION['flash_error'], ENT_QUOTES, 'UTF-8') ?></div>
+    <div class="alert alert-danger"><?= htmlspecialchars($_SESSION['flash_error']) ?></div>
     <?php unset($_SESSION['flash_error']); ?>
 <?php endif; ?>
 
@@ -50,7 +50,7 @@ $priorityBadge = [
         <?php foreach ($tickets as $t): ?>
         <tr>
             <td><?= (int) $t['id'] ?></td>
-            <td><?= htmlspecialchars($t['title'], ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars($t['title']) ?></td>
             <td>
                 <span class="badge text-bg-<?= $statusBadge[$t['status']] ?? 'secondary' ?>">
                     <?= htmlspecialchars($labels['statuses'][$t['status']] ?? $t['status'], ENT_QUOTES, 'UTF-8') ?>
@@ -61,7 +61,7 @@ $priorityBadge = [
                     <?= htmlspecialchars($labels['priorities'][$t['priority']] ?? $t['priority'], ENT_QUOTES, 'UTF-8') ?>
                 </span>
             </td>
-            <td><?= htmlspecialchars($t['created_at'], ENT_QUOTES, 'UTF-8') ?></td>
+            <td><?= htmlspecialchars($t['created_at']) ?></td>
             <td>
                 <a href="ticket.php?id=<?= (int) $t['id'] ?>"
                    class="btn btn-sm btn-outline-primary">Voir</a>

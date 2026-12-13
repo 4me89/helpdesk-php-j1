@@ -4,7 +4,7 @@
 
 <?php if (!empty($error)): ?>
     <div class="alert alert-danger">
-        <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+        <?= htmlspecialchars($error) ?>
     </div>
 <?php endif; ?>
 

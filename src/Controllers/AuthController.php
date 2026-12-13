@@ -21,7 +21,7 @@ class AuthController
 
         checkCsrf();
 
-        $email    = trim($_POST['email'] ?? '');
+        $email = trim($_POST['email'] ?? '');
         $password = $_POST['password'] ?? '';
 
         if ($email === '' || $password === '') {
@@ -39,11 +39,11 @@ class AuthController
         session_regenerate_id(true);
 
         $_SESSION['user'] = [
-            'id'        => $user['id'],
+            'id' => $user['id'],
             'firstname' => $user['firstname'],
-            'lastname'  => $user['lastname'],
-            'email'     => $user['email'],
-            'role'      => $user['role'],
+            'lastname' => $user['lastname'],
+            'email' => $user['email'],
+            'role' => $user['role'],
         ];
 
         header('Location: index.php');

@@ -13,9 +13,6 @@ class Ticket
     private string $status;
     private int $userId;
 
-    private const ALLOWED_STATUSES = ['open', 'in_progress', 'waiting', 'closed'];
-    private const ALLOWED_PRIORITIES = ['low', 'normal', 'high', 'urgent'];
-
     public function __construct(
         ?int $id,
         string $title,
@@ -28,11 +25,11 @@ class Ticket
             throw new InvalidArgumentException('Titre vide.');
         }
 
-        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+        if (!in_array($status, ['open', 'in_progress', 'waiting', 'closed'], true)) {
             throw new InvalidArgumentException('Statut invalide.');
         }
 
-        if (!in_array($priority, self::ALLOWED_PRIORITIES, true)) {
+        if (!in_array($priority, ['low', 'normal', 'high', 'urgent'], true)) {
             throw new InvalidArgumentException('Priorite invalide.');
         }
 
@@ -60,7 +57,7 @@ class Ticket
 
     public function setStatus(string $status): void
     {
-        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+        if (!in_array($status, ['open', 'in_progress', 'waiting', 'closed'], true)) {
             throw new InvalidArgumentException('Statut invalide.');
         }
         $this->status = $status;
@@ -76,7 +73,7 @@ class Ticket
 
     public function changePriority(string $priority): void
     {
-        if (!in_array($priority, self::ALLOWED_PRIORITIES, true)) {
+        if (!in_array($priority, ['low', 'normal', 'high', 'urgent'], true)) {
             throw new InvalidArgumentException('Priorite invalide.');
         }
         $this->priority = $priority;

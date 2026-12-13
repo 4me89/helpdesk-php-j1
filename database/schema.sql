@@ -32,12 +32,5 @@ CREATE TABLE tickets (
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
         ON UPDATE CURRENT_TIMESTAMP,
 
-    CONSTRAINT fk_ticket_user
-        FOREIGN KEY (user_id)
-        REFERENCES users(id)
-        ON DELETE RESTRICT
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
-
-CREATE INDEX idx_tickets_status ON tickets(status);
-CREATE INDEX idx_tickets_user ON tickets(user_id);
-CREATE INDEX idx_tickets_created ON tickets(created_at);

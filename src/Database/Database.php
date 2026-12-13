@@ -12,10 +12,10 @@ class Database
     public static function getConnection(): PDO
     {
         if (self::$connection === null) {
-            $host     = getenv('DB_HOST') ?: '127.0.0.1';
-            $port     = getenv('DB_PORT') ?: '3306';
-            $name     = getenv('DB_NAME') ?: 'helpdesk';
-            $user     = getenv('DB_USER') ?: 'root';
+            $host = getenv('DB_HOST') ?: '127.0.0.1';
+            $port = getenv('DB_PORT') ?: '3306';
+            $name = getenv('DB_NAME') ?: 'helpdesk';
+            $user = getenv('DB_USER') ?: 'root';
             $password = getenv('DB_PASSWORD') ?: '';
 
             $dsn = "mysql:host=$host;port=$port;"
@@ -38,8 +38,6 @@ class Database
                     ]
                 );
             } catch (PDOException $exception) {
-                error_log($exception->getMessage());
-
                 throw new \RuntimeException(
                     'Connexion a la base impossible.'
                 );

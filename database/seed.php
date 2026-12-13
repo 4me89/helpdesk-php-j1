@@ -22,10 +22,10 @@ $stmt = $pdo->prepare($sql);
 foreach ($users as $u) {
     $stmt->execute([
         'firstname' => $u[0],
-        'lastname'  => $u[1],
-        'email'     => $u[2],
-        'password'  => password_hash($u[3], PASSWORD_DEFAULT),
-        'role'      => $u[4],
+        'lastname' => $u[1],
+        'email' => $u[2],
+        'password' => password_hash($u[3], PASSWORD_DEFAULT),
+        'role' => $u[4],
     ]);
     echo "Utilisateur {$u[2]} cree.\n";
 }

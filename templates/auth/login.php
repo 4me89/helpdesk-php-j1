@@ -6,7 +6,7 @@
 
         <?php if (!empty($GLOBALS['error'])): ?>
             <div class="alert alert-danger">
-                <?= htmlspecialchars($GLOBALS['error'], ENT_QUOTES, 'UTF-8') ?>
+                <?= htmlspecialchars($GLOBALS['error']) ?>
             </div>
         <?php endif; ?>
 

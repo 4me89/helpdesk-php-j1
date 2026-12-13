@@ -2,15 +2,15 @@
 include __DIR__ . '/../header.php';
 
 $statusBadge = [
-    'open'        => 'primary',
+    'open' => 'primary',
     'in_progress' => 'warning',
-    'waiting'     => 'secondary',
-    'closed'      => 'success',
+    'waiting' => 'secondary',
+    'closed' => 'success',
 ];
 $priorityBadge = [
-    'low'    => 'secondary',
+    'low' => 'secondary',
     'normal' => 'info',
-    'high'   => 'warning',
+    'high' => 'warning',
     'urgent' => 'danger',
 ];
 ?>
@@ -18,17 +18,17 @@ $priorityBadge = [
 <h2>Ticket #<?= (int) $ticket['id'] ?></h2>
 
 <?php if (!empty($_SESSION['flash'])): ?>
-    <div class="alert alert-success"><?= htmlspecialchars($_SESSION['flash'], ENT_QUOTES, 'UTF-8') ?></div>
+    <div class="alert alert-success"><?= htmlspecialchars($_SESSION['flash']) ?></div>
     <?php unset($_SESSION['flash']); ?>
 <?php endif; ?>
 
 <div class="card mb-3">
     <div class="card-body">
         <h5 class="card-title">
-            <?= htmlspecialchars($ticket['title'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($ticket['title']) ?>
         </h5>
         <p class="card-text">
-            <?= nl2br(htmlspecialchars($ticket['description'], ENT_QUOTES, 'UTF-8')) ?>
+            <?= nl2br(htmlspecialchars($ticket['description'])) ?>
         </p>
         <p>
             <strong>Statut :</strong>
@@ -44,7 +44,7 @@ $priorityBadge = [
         </p>
         <p>
             <strong>Cree le :</strong>
-            <?= htmlspecialchars($ticket['created_at'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($ticket['created_at']) ?>
         </p>
     </div>
 </div>

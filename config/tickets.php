@@ -2,15 +2,15 @@
 
 return [
     'statuses' => [
-        'open'        => 'Ouvert',
+        'open' => 'Ouvert',
         'in_progress' => 'En cours',
-        'waiting'     => 'En attente',
-        'closed'      => 'Ferme',
+        'waiting' => 'En attente',
+        'closed' => 'Ferme',
     ],
     'priorities' => [
-        'low'    => 'Basse',
+        'low' => 'Basse',
         'normal' => 'Normale',
-        'high'   => 'Haute',
+        'high' => 'Haute',
         'urgent' => 'Urgente',
     ],
 ];

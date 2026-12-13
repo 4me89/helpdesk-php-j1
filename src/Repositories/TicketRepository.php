@@ -46,11 +46,11 @@ class TicketRepository implements TicketRepositoryInterface
                 VALUES (:title, :description, :priority, :status, :user_id)";
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
-            'title'       => $ticket->getTitle(),
+            'title' => $ticket->getTitle(),
             'description' => $ticket->getDescription(),
-            'priority'    => $ticket->getPriority(),
-            'status'      => $ticket->getStatus(),
-            'user_id'     => $ticket->getUserId(),
+            'priority' => $ticket->getPriority(),
+            'status' => $ticket->getStatus(),
+            'user_id' => $ticket->getUserId(),
         ]);
         return (int) $this->pdo->lastInsertId();
     }
@@ -65,11 +65,11 @@ class TicketRepository implements TicketRepositoryInterface
                 WHERE id = :id";
         $stmt = $this->pdo->prepare($sql);
         return $stmt->execute([
-            'id'          => $ticket->getId(),
-            'title'       => $ticket->getTitle(),
+            'id' => $ticket->getId(),
+            'title' => $ticket->getTitle(),
             'description' => $ticket->getDescription(),
-            'priority'    => $ticket->getPriority(),
-            'status'      => $ticket->getStatus(),
+            'priority' => $ticket->getPriority(),
+            'status' => $ticket->getStatus(),
         ]);
     }
 
