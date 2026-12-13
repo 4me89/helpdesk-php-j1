@@ -1,49 +1,65 @@
-# Reponses aux questions - Jour 4
+# Reponses aux questions
 
-## 1. Pourquoi utiliser PDO plutot que mysqli ?
+## Jour 4
 
-PDO supporte plusieurs bases de donnees (MySQL, PostgreSQL, SQLite...) donc si on change de SGBD on a moins de code a modifier. mysqli ne marche qu'avec MySQL. PDO a aussi une meilleure gestion des erreurs avec les exceptions et les prepared statements sont plus simples a utiliser.
+1. **Pourquoi utiliser PDO plutot que mysqli ?**
+PDO est compatible avec plusieur SGBD pas que MySQL
 
-## 2. Qu'est-ce qu'une injection SQL et comment PDO aide a s'en proteger ?
+2. **Qu'est-ce qu'une injection SQL et comment PDO aide a s'en proteger ?**
+c quand un utilisateur met du SQL dans un formulaire genre `' OR 1=1 --` pour bypass le login. PDO avec les prepared statements separe la requete des donnees donc ca marche pas
 
-Une injection SQL c'est quand un utilisateur met du code SQL dans un champ de formulaire pour modifier la requete. Par exemple dans un champ email il met `' OR 1=1 --` pour contourner le login. PDO protege avec les prepared statements : la requete et les donnees sont envoyees separement au serveur, donc le SQL de l'utilisateur n'est jamais execute.
+3. **Qu'est-ce que le pattern Singleton et pourquoi l'utiliser pour la connexion BDD ?**
+ca empeche de creer plusieur instances, pour la bdd on veut qu'une seule connexion
 
-## 3. Qu'est-ce que le pattern Singleton et pourquoi l'utiliser pour la connexion BDD ?
+4. **Pourquoi separer la configuration de la base dans un fichier .env ?**
+pour pas commit les mdp sur github
 
-Le Singleton empeche de creer plusieurs instances d'une classe. Pour la connexion BDD c'est utile parce qu'on veut une seule connexion partagee, pas une nouvelle a chaque requete. Ca economise des ressources et ca evite d'avoir trop de connexions ouvertes sur le serveur MySQL.
+5. **Expliquer le role du Repository dans l'architecture.**
+il fait les requetes SQL, le service l'appelle sans savoir comment ca marche derriere
 
-## 4. Pourquoi separer la configuration de la base dans un fichier .env ?
+6. **Quelle est la difference entre findAll() et findByUserId() ?**
+findAll retourne tout, findByUserId filtre avec WHERE user_id
 
-Pour ne pas mettre les mots de passe dans le code source. Le fichier .env est dans le .gitignore donc il n'est pas commite sur GitHub. Chaque developpeur a son propre .env avec ses identifiants locaux. En production on met les vrais identifiants sans toucher au code.
+7. **Pourquoi utiliser password_hash() et password_verify() ?**
+pour hasher les mdp en base, comme ca meme si la base se fait hack les mdp sont pas en clair
 
-## 5. Expliquer le role du Repository dans l'architecture.
+8. **Comment fonctionne la protection CSRF ?**
+on met un token random dans la session et dans le formulaire, quand le form est soumis on compare les deux
 
-Le Repository isole l'acces aux donnees du reste du code. Le Service ne sait pas si les donnees viennent de MySQL, d'un fichier ou d'un tableau en memoire. Ca permet de changer de source de donnees sans modifier la logique metier. C'est aussi plus facile a tester.
+9. **Pourquoi utiliser htmlspecialchars() pour l'affichage ?**
+contre le XSS, ca empeche d'executer du js dans la page
 
-## 6. Quelle est la difference entre findAll() et findByUserId() ?
+10. **Comment le controle d'acces est-il gere ?**
+requireLogin() check la session, canAccess() dans le service verifie les droits
 
-findAll() retourne tous les tickets de la base sans filtre. findByUserId() retourne uniquement les tickets crees par un utilisateur specifique, avec une clause WHERE user_id = :user_id. On utilise findByUserId() pour qu'un utilisateur normal ne voie que ses propres tickets.
+11. **Pourquoi session_regenerate_id(true) apres le login ?**
+contre le session fixation
 
-## 7. Pourquoi utiliser password_hash() et password_verify() ?
+12. **Quelle est la difference entre les validations cote client et cote serveur ?**
+client = confort (required etc), serveur = securite. le client peut se contourner
 
-password_hash() cree un hash securise du mot de passe avec bcrypt et un sel aleatoire. Comme ca, meme si la base est piratee, les mots de passe sont illisibles. password_verify() compare un mot de passe en clair avec le hash stocke. On ne stocke jamais le mot de passe en clair.
+## Jour 5
 
-## 8. Comment fonctionne la protection CSRF ?
+1. **Quel scenario de recette a permis de detecter le defaut le plus important ?**
+REC-06, id inexistant ca affichait une erreur PHP
 
-A chaque session on genere un token aleatoire avec bin2hex(random_bytes(32)). Ce token est mis dans un champ cache de chaque formulaire. Quand le formulaire est soumis, on verifie que le token recu correspond a celui de la session avec hash_equals(). Un site externe ne peut pas deviner le token donc il ne peut pas soumettre le formulaire a la place de l'utilisateur.
+2. **Quelle couche etait responsable et pourquoi ?**
+le controller, il checkait pas si le ticket existait
 
-## 9. Pourquoi utiliser htmlspecialchars() pour l'affichage ?
+3. **Difference validation navigateur / serveur ?**
+meme reponse que jour 4, navigateur = confort, serveur = securite
 
-Pour empecher les attaques XSS (Cross-Site Scripting). Si un utilisateur met du JavaScript dans le titre d'un ticket (par exemple `<script>alert('hack')</script>`), htmlspecialchars() transforme les caracteres speciaux en entites HTML. Le navigateur affiche le texte au lieu d'executer le script.
+4. **Pourquoi une requete preparee remplace pas une validation metier ?**
+prepare empeche le SQL injection mais accepte quand meme des donnees invalides genre titre vide
 
-## 10. Comment le controle d'acces est-il gere ?
+5. **Pourquoi echapper au moment de l'affichage ?**
+parce que le contexte change (HTML, JSON etc), si on echappe a l'enregistrement ca casse les donnees
 
-La fonction requireLogin() verifie qu'il y a un utilisateur en session, sinon elle redirige vers le login. Dans le service, canAccess() verifie les droits : un user ne voit que ses tickets, un technicien et un admin voient tout. deleteTicket() verifie que seul un admin peut supprimer. changeStatus() verifie que l'utilisateur a le droit de modifier le ticket.
+6. **Quelles infos dans le README ?**
+prerequis, installation, lancement, comptes de test, limites
 
-## 11. Pourquoi session_regenerate_id(true) apres le login ?
+7. **Fonctionnalites terminees / partielles / non realisees ?**
+terminees : login, tickets crud, statut. non realisees : recherche, pagination, assignation
 
-Pour empecher le session fixation : si un attaquant connait l'id de session avant le login, il pourrait l'utiliser apres. En regenerant l'id, l'ancien id devient invalide et l'attaquant ne peut plus l'exploiter.
-
-## 12. Quelle est la difference entre les validations cote client et cote serveur ?
-
-La validation cote client (attributs HTML required, maxlength, type="email") est la pour le confort : l'utilisateur voit tout de suite s'il a oublie un champ. Mais elle peut etre contournee en modifiant le HTML. La validation cote serveur (dans le Service et les Entities) est obligatoire car c'est la seule qu'on controle vraiment. Il faut toujours valider des deux cotes.
+8. **Amelioration prioritaire ?**
+recherche et filtres
